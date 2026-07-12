@@ -1,23 +1,27 @@
-// Agregar nueva tarea al LocalStorage
 function agregarTarea(nuevaTarea) {
     let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
 
-    // Verificar que no exista otra tarea con la misma clave (número de tarea)
-    const existe = tareas.some(t => t.clave === nuevaTarea.clave);
-    if (existe) {
-        alert("Ya existe una tarea con ese número de clave.");
-        return false;
+    let ultimoId = parseInt(localStorage.getItem("ultimoIdTarea"));
+    if (isNaN(ultimoId)) {
+        if (tareas.length > 0) {
+            ultimoId = Math.max(...tareas.map(t => parseInt(t.clave) || 0));
+        } else {
+            ultimoId = 0;
+        }
     }
+    const nuevaClave = ultimoId + 1;
+    localStorage.setItem("ultimoIdTarea", nuevaClave);
+
+    nuevaTarea.clave = String(nuevaClave);
 
     tareas.push(nuevaTarea);
     localStorage.setItem("tareas", JSON.stringify(tareas));
     return true;
 }
 
-// Mostrar las tareas en el DOM
 function mostrarTareas(tareasParam = null) {
     const cont = document.querySelector('#listadoTareas');
-    cont.innerHTML = ""; // Limpiar listado previo
+    cont.innerHTML = "";
 
     const tareas = tareasParam || JSON.parse(localStorage.getItem("tareas")) || [];
 
@@ -45,7 +49,6 @@ function mostrarTareas(tareasParam = null) {
     });
 }
 
-// Buscar tareas filtrando por múltiples campos
 function buscarTareas(tareaBuscada, fechaBuscada, claveBuscada, ubicacionBuscada) {
     const tareas = JSON.parse(localStorage.getItem("tareas")) || [];
     
@@ -57,7 +60,6 @@ function buscarTareas(tareaBuscada, fechaBuscada, claveBuscada, ubicacionBuscada
     );
 }
 
-// Cargar los datos en el formulario de modificar
 function cargarFormModificar(clave) {
     const tareas = JSON.parse(localStorage.getItem("tareas")) || [];
     const tareaObj = tareas.find(t => t.clave === clave);
@@ -65,23 +67,21 @@ function cargarFormModificar(clave) {
     const form = document.querySelector("#form-modificar");
     form.querySelector("#titulo-modificar").textContent = `Modificar tarea: ${tareaObj.tarea}`;
     
-    // Rellenar inputs
-    form.clave.value = tareaObj.clave; // Input oculto para saber cuál modificar
+    form.clave.value = tareaObj.clave;
     form.tarea.value = tareaObj.tarea;
     form.fecha.value = tareaObj.fecha;
     form.descripcion.value = tareaObj.descripcion;
     form.ubicacion.value = tareaObj.ubicacion;
     
-    form.style.display = "block"; // Mostrar el formulario
+    form.style.display = "block";
 }
 
-// Guardar los cambios modificados
 function modificarTarea(datos) {
     let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
     const index = tareas.findIndex(t => t.clave === datos.clave);
     
     if (index !== -1) {
-        // Actualizamos los campos
+
         tareas[index].tarea = datos.tarea;
         tareas[index].fecha = datos.fecha;
         tareas[index].descripcion = datos.descripcion;
@@ -91,10 +91,14 @@ function modificarTarea(datos) {
     }
 }
 
-// Eliminar tarea por clave
 function eliminarTarea(clave) {
-    let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
-    tareas = tareas.filter(t => t.clave !== clave);
-    localStorage.setItem("tareas", JSON.stringify(tareas));
-    mostrarTareas(); // Refrescar vista
+
+    if (confirm("¿Está seguro de que desea eliminar este registro?")) {
+
+        let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+        tareas = tareas.filter(t => t.clave !== clave);
+        localStorage.setItem("tareas", JSON.stringify(tareas));
+        mostrarTareas();
+        
+    }
 }

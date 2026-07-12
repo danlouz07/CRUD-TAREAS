@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Cargar tareas al iniciar
+
     mostrarTareas();
-    // LÓGICA: AGREGAR TAREA
+
     const botonAgregarTarea = document.querySelector("#boton-agregar");
     botonAgregarTarea.addEventListener("click", (event) => {
         event.preventDefault();
@@ -34,8 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tarea: formAgregar.tarea.value,
             fecha: formAgregar.fecha.value,
             descripcion: formAgregar.descripcion.value,
-            ubicacion: formAgregar.ubicacion.value,
-            clave: formAgregar.clave.value
+            ubicacion: formAgregar.ubicacion.value
         };
         
         const exito = agregarTarea(nuevaTarea);
@@ -46,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
             mostrarTareas();
         }
     });
-    // LÓGICA: BUSCAR TAREAS
+
     const formBuscar = document.querySelector("#form-buscar");
     formBuscar.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -64,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
         formBuscar.reset();
         mostrarTareas();
     });
-    // LÓGICA: MODIFICAR TAREA
+
     const botonCerrarFormModif = document.querySelector(".boton-cerrar-formModif");
     botonCerrarFormModif.addEventListener("click", (event) => {
         event.preventDefault();
